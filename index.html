@@ -34,15 +34,34 @@
   .명령서카드.일 .날짜줄 { background: #d32f2f; }      /* 일요일·공휴일: 빨강 */
   .명령서카드 table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .명령서카드 td, .명령서카드 th { border: 1px solid #ccc; padding: 2px 4px; text-align: center; }
+  /* ===== 인쇄할 때만 적용되는 설정 (버전 20261216-01) ===== */
   @media print {
-    body * { visibility: hidden; }                 /* 인쇄할 때는 배차명령서만 보이게 나머지를 숨깁니다 */
-    #명령서자리, #명령서자리 * { visibility: visible; }
-    #명령서자리 { position: absolute; left: 0; top: 0; width: 100%; }
-    .명령서카드 { page-break-inside: avoid; break-inside: avoid; }   /* 카드 하나가 페이지 중간에서 잘리지 않게 합니다 */
-    .명령서랩 { height: 100vh; align-content: space-between; }     /* 줄(줄바꿈 된 줄)들 사이의 남는 세로 공간을 고르게 나눠 밑으로도 마지막 줄이 내려가게 해서, 페이지 아래쪽에 남는 빈 공백을 줄입니다 */
-    @page { size: A4; margin: 5mm; }                                  /* 용지 바깥마다의 여백도 8mm에서 5mm로 줄였습니다 */
-  }
+    /* 용지는 A4 세로, 가장자리 여백은 5mm */
+    @page { size: A4 portrait; margin: 5mm; }
 
+    /* 배차명령서가 아닌 것은 자리까지 없앱니다 (빈 종이 방지) */
+    body > *:not(#명령서자리) { display: none !important; }
+    body { margin: 0; }
+
+    /* 토요일 파랑, 일요일 빨강 색도 인쇄되게 합니다 */
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* 맨 위 "배차명령서 1-5번" 제목 크기 */
+    #명령서자리 h2 { font-size: 18px; margin: 0 0 2mm; }
+
+    /* 날짜 칸을 한 줄에 4개씩 놓습니다 (31일이면 8줄) */
+    #명령서자리 .명령서랩 { display: grid !important; grid-template-columns: repeat(4, 1fr);
+        gap: 2mm; margin: 0; height: auto !important; width: 100% !important; transform: none !important; }
+
+    /* 날짜 칸이 종이 경계에서 잘리지 않게 합니다 */
+    .명령서카드 { break-inside: avoid; }
+
+    /* 날짜 줄과 표의 글자 크기 */
+    .명령서카드 .날짜줄 { padding: 2px; font-size: 15px; }
+    .명령서카드 table { font-size: 14px; line-height: 1.4; }
+    .명령서카드 td, .명령서카드 th { padding: 0 2px; }
+  }
+  
   /* 배차표(결과)는 작게 보여 줍니다 */
   table.표 { border-collapse: collapse; font-size: 12px; margin-top: 4px; }
   table.표 td, table.표 th { border: 1px solid #333; padding: 1px 3px; text-align: center; min-width: 20px; }
