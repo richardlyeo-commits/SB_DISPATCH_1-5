@@ -36,8 +36,8 @@
   .명령서카드 td, .명령서카드 th { border: 1px solid #ccc; padding: 2px 4px; text-align: center; }
   /* ===== 인쇄할 때만 적용되는 설정 (버전 20261216-01) ===== */
   @media print {
-    /* 용지는 A4 세로, 가장자리 여백은 5mm */
-    @page { size: A4 portrait; margin: 5mm; }
+    /* 용지 여백 순서: 위, 오른쪽, 아래, 왼쪽 (시계 방향). 위만 30mm로 넓게 남깁니다 */
+    @page { size: A4 portrait; margin: 30mm 5mm 5mm 5mm; }
 
     /* 배차명령서가 아닌 것은 자리까지 없앱니다 (빈 종이 방지) */
     body > *:not(#명령서자리) { display: none !important; }
